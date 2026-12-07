@@ -22,13 +22,6 @@ let orderFile = null;
 let previousPayload = '';
 let requestId = '';
 const configureAnalytics = analytics(settings);
-const turnstileReady = new Promise((resolve, reject) => {
-  const script = document.createElement('script');
-  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-  script.onload = () => window.turnstile.ready(resolve);
-  script.onerror = reject;
-  document.head.appendChild(script);
-});
 function drawGallery(category) {
   shownGallery = category === 'all' ? gallery : gallery.filter(([,id]) => id === category);
   galleryGrid.innerHTML = shownGallery.map(([file,,caption],index) => `<button type="button" class="gallery-item" data-photo="${index}" aria-label="Открыть фото: ${esc(caption)}">${photo(file+'.webp',caption,'loading="lazy" decoding="async"')}<span>${esc(caption)}</span></button>`).join('');
@@ -253,48 +246,6 @@ form.addEventListener('submit',async event => {
     for (const {key,file} of files) body.append('reference:'+key,file);
     if (orderFile) body.set('photo',orderFile);
    
-await Promise.race([
-  turnstileReady,
-  new Promise((_, reject) =>
-    setTimeout(() => reject(new Error('Защита не загрузилась')), 15000)
-  )
-]);
-
-const widget = document.createElement('div');
-form.appendChild(widget);
-let widgetId;
-let timer;
-
-try {
-  const token = await new Promise((resolve, reject) => {
-    timer = setTimeout(() => reject(
-      new Error('Повторите проверку безопасности')
-    ), 120000);
-
-    widgetId = window.turnstile.render(widget, {
-      sitekey: '0x4AAAAAAGkm7WdIBCxwyqBO',
-      action: 'order',
-      appearance: 'interaction-only',
-      size: 'flexible',
-      callback: resolve,
-      'error-callback': () => reject(
-        new Error('Ошибка проверки безопасности')
-      ),
-      'timeout-callback': () => reject(
-        new Error('Время проверки истекло')
-      )
-    });
-  });
-
-  body.set('turnstile', token);
-} finally {
-  clearTimeout(timer);
-  if (widgetId !== undefined) {
-    window.turnstile.remove(widgetId);
-  }
-  widget.remove();
-}
-
 const response = await fetch(settings.api,{method:'POST',body,signal:AbortSignal.timeout(25000)});
 
     const result = await response.json();
