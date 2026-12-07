@@ -2,8 +2,10 @@
 export const settings = {
   phone: '', email: '', address: '', hours: '', city: '',
   telegram: '', whatsapp: '', socials: [],
-  mapEmbed: '', video: '', videoCaptions: '',
-  api: '', // На сервере Node.js укажите '/api/orders'. Для публичного черновика оставьте пустым.
+  mapEmbed: '', video: '', videoCaptions: '', 
+api: 'https://maison-vanille-orders.liana-kabardaeva.workers.dev/api/orders',
+
+
   googleAnalytics: '', yandexMetrika: '',
   delivery: [
     ['Сроки приготовления','Время зависит от изделия и сложности оформления. Уточним доступность выбранной даты при согласовании.'],
