@@ -246,7 +246,7 @@ form.addEventListener('submit',async event => {
     body.set('order',JSON.stringify({...order,requestId}));
     for (const {key,file} of files) body.append('reference:'+key,file);
     if (orderFile) body.set('photo',orderFile);
-    const response = await fetch(settings.api,{method:'POST',body,signal:AbortSignal.timeout(25000)});
+    const response = await fetch(settings.api,{method:'POST',headers:{'X-Test-Key':prompt('Введите тестовый ключ') || ''},body,signal:AbortSignal.timeout(25000)});
     const result = await response.json();
     if (response.ok && result.ok && result.mode === 'demo') { showStatus(result.message,true); return; }
     if (!response.ok || !result.ok || typeof result.id !== 'string') throw new Error(result.message || 'Сервер не подтвердил приём заявки.');
