@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="148mm" viewBox="0 0 794 559" role="img" aria-label="Фирменная наклейка и бирка Maison Vanille">
+<defs><g id="branch" fill="none" stroke="#74816a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 35Q17 26 33 0M9 29Q1 28 2 20q7 1 7 9Zm9-9q-9-2-8-11 9 4 8 11Zm4-1q5-9 13-7-4 7-13 7Zm3-5q-2-10 8-13-1 8-8 13Zm-14 14q5-5 13-2-6 6-13 2Z"/></g></defs>
+<rect width="794" height="559" fill="#fffdfa"/>
+<g text-anchor="middle" fill="#4a3728">
+<circle cx="214" cy="260" r="134" fill="#fff9f0" stroke="#98674d" stroke-width="1.5"/>
+<circle cx="214" cy="260" r="119" fill="none" stroke="#cda6a0"/>
+<use href="#branch" x="198" y="173"/>
+<text x="214" y="266" font-family="Georgia,serif" font-size="52" letter-spacing="-5">MV</text>
+<text x="214" y="299" font-family="Georgia,serif" font-size="22">Maison Vanille</text>
+<text x="214" y="325" font-family="Arial,sans-serif" font-size="10" letter-spacing="3">PÂTISSERIE</text>
+<rect x="461" y="90" width="245" height="340" rx="15" fill="#f5ebdd" stroke="#98674d" stroke-width="1.5"/>
+<rect x="475" y="104" width="217" height="312" rx="12" fill="none" stroke="#cda6a0"/>
+<circle cx="583.5" cy="125" r="6" fill="#fffdfa" stroke="#98674d"/>
+<use href="#branch" x="567" y="162"/>
+<text x="583.5" y="249" font-family="Georgia,serif" font-size="25">Maison Vanille</text>
+<text x="583.5" y="275" font-family="Arial,sans-serif" font-size="10" letter-spacing="3">PÂTISSERIE</text>
+<text x="583.5" y="329" font-family="Georgia,serif" font-size="15">С любовью</text>
+<text x="583.5" y="350" font-family="Georgia,serif" font-size="15">в каждом кусочке</text>
+</g></svg>
