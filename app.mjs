@@ -277,7 +277,7 @@ if ('IntersectionObserver' in window && !mediaPreference.matches) {
       item.target.classList.add('visible');
       observer.unobserve(item.target);
     }
-  },{rootMargin:'0px 0px 25px 0px',threshold:.05});
+  },{rootMargin:'0px 0px 120px 0px',threshold:.05});
   document.documentElement.classList.add('observe');
   $$('.reveal').forEach(node => observer.observe(node));
 }
